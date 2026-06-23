@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cwmuhwg6lj1wm"]
+
+[ext_resource type="Script" uid="uid://ca4df1j73c54k" path="res://Scene/player.gd" id="1_6l3be"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j8lcb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shaft"]
+albedo_color = Color(0.701961, 0.54902, 0.384314, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+material = SubResource("StandardMaterial3D_shaft")
+size = Vector3(0.04, 1.6, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.14902, 0.14902, 0.14902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("StandardMaterial3D_blade")
+size = Vector3(0.04, 0.12, 0.45)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6l3be"]
+points = PackedVector3Array(0.026423678, 0.065, 0.22857143, -0.023566533, -0.06357142, -0.22857143, 0.026423678, -0.06357142, -0.22857143, -0.023566533, -0.06357142, 0.22857143, -0.023566533, 0.065, -0.22857143, 0.026423678, 0.065, -0.22857143, 0.026423678, -0.06357142, 0.22857143, -0.023566533, 0.065, 0.22857143)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6l3be"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=239219953]
+script = ExtResource("1_6l3be")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=633277414]
+mesh = SubResource("CapsuleMesh_j8lcb")
+
+[node name="Stick" type="Node3D" parent="MeshInstance3D" unique_id=111111111]
+transform = Transform3D(0.9825475, 0.0993033, -0.1568285, -0.0594348, 0.9622502, 0.2655811, 0.1762886, -0.2520337, 0.9515286, 0.25, -0.9, -0.6)
+
+[node name="Shaft" type="MeshInstance3D" parent="MeshInstance3D/Stick" unique_id=222222222]
+transform = Transform3D(0.49302515, -0.3896783, -0.77786636, -0.033575073, 0.8848964, -0.46457636, 0.8693658, 0.25516456, 0.4231928, 0.42615446, 0.55251604, 0.36097887)
+mesh = SubResource("BoxMesh_shaft")
+
+[node name="Blade" type="MeshInstance3D" parent="MeshInstance3D/Stick" unique_id=333333333]
+transform = Transform3D(0.50530726, -0.16007742, -0.8479609, -0.05615686, 0.97446024, -0.21742201, 0.8611086, 0.15748344, 0.48341268, 0.8719069, -0.049961805, 0.0829103)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D/Stick/Blade" unique_id=1319800525]
+transform = Transform3D(1.0000004, -2.2351742e-08, 0, -1.4901161e-08, 1, 2.2351742e-08, -8.940697e-08, 3.7252903e-09, 1, 0.009022057, 0.060883343, -0.0021249056)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/Stick/Blade/StaticBody3D" unique_id=92072179]
+shape = SubResource("ConvexPolygonShape3D_6l3be")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1640023291]
+shape = SubResource("CapsuleShape3D_6l3be")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=729584806]
+transform = Transform3D(1, 0, 0, 0, 0.99173623, 0.12829366, 0, -0.12829366, 0.99173623, 0, 1.6246433, 2.7349231)

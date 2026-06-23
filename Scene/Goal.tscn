@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c6v2n5k4w852y"]
+
+[ext_resource type="Script" path="res://Scene/goal.gd" id="1_goal_gd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
+albedo_color = Color(0.85, 0.15, 0.15, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("StandardMaterial3D_post")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_net"]
+transparency = 1
+albedo_color = Color(0.95, 0.95, 0.95, 0.45)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_net"]
+material = SubResource("StandardMaterial3D_net")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_detector"]
+size = Vector3(1.5, 0.8, 0.4)
+
+[node name="Goal" type="Node3D"]
+script = ExtResource("1_goal_gd")
+
+[node name="LeftPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.8, 0, 0, 0, 0.06, -0.8, 0.4, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="RightPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.06, 0, 0, 0, 0.8, 0, 0, 0, 0.06, 0.8, 0.4, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Crossbar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.66, 0, 0, 0, 0.06, 0, 0, 0, 0.06, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Netting" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.54, 0, 0, 0, 0.74, 0, 0, 0, 0.44, 0, 0.4, -0.25)
+mesh = SubResource("BoxMesh_net")
+
+[node name="GoalDetector" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.25)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GoalDetector"]
+shape = SubResource("BoxShape3D_detector")

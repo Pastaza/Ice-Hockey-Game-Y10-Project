@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://dyyoum7f0ekyn"]
+
+[ext_resource type="PackedScene" uid="uid://cwmuhwg6lj1wm" path="res://Scene/Player.tscn" id="1_ldlyr"]
+[ext_resource type="PackedScene" uid="uid://dmii8toeheh65" path="res://Scene/Puck.tscn" id="2_d64o0"]
+[ext_resource type="Script" uid="uid://bg38qeat25b1v" path="res://Scene/rink.gd" id="3_rink_gd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d64o0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_t3bpo"]
+sky_material = SubResource("ProceduralSkyMaterial_d64o0")
+
+[sub_resource type="Environment" id="Environment_jlhaw"]
+background_mode = 2
+sky = SubResource("Sky_t3bpo")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7yx4s"]
+albedo_color = Color(0.88, 0.94, 0.98, 1)
+metallic = 0.1
+roughness = 0.08
+
+[sub_resource type="BoxMesh" id="BoxMesh_haqrh"]
+material = SubResource("StandardMaterial3D_7yx4s")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2qeis"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(0.85, 0.15, 0.15, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_red"]
+material = SubResource("StandardMaterial3D_red")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blue"]
+albedo_color = Color(0.15, 0.15, 0.85, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_blue"]
+material = SubResource("StandardMaterial3D_blue")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.45708925, 0.46909952, 0.44905168, 1)
+roughness = 0.4
+
+[node name="Node3D" type="Node3D" unique_id=445153094]
+script = ExtResource("3_rink_gd")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=70413694]
+environment = SubResource("Environment_jlhaw")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=2053217252]
+transform = Transform3D(-0.90136063, -0.43160224, -0.03561601, -0.43301278, 0.8995191, 0.058012683, 0.0069989264, 0.06771253, -0.9976803, -2.592389, 2.2854357, 1.775073)
+shadow_enabled = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=230730349]
+transform = Transform3D(-0.572418, -0.8043456, 0.15926634, 0.3188038, -0.03936535, 0.947003, -0.75544804, 0.59285617, 0.2789619, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Rink" type="Node" parent="." unique_id=1669190861]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rink" unique_id=223637047]
+transform = Transform3D(14.398334, 0, 0, 0, 0.0075798943, 0, 0, 0, 25.416168, 0, 0, 0)
+mesh = SubResource("BoxMesh_haqrh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Rink/MeshInstance3D" unique_id=140581899]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rink/MeshInstance3D/StaticBody3D" unique_id=737929739]
+shape = SubResource("ConcavePolygonShape3D_2qeis")
+
+[node name="CenterRedLine" type="MeshInstance3D" parent="Rink" unique_id=200001]
+transform = Transform3D(14.398, 0, 0, 0, 0.001, 0, 0, 0, 0.2, 0, 0.005, 0)
+mesh = SubResource("BoxMesh_red")
+
+[node name="BlueLineLeft" type="MeshInstance3D" parent="Rink" unique_id=200002]
+transform = Transform3D(14.398, 0, 0, 0, 0.001, 0, 0, 0, 0.2, 0, 0.005, -4)
+mesh = SubResource("BoxMesh_blue")
+
+[node name="BlueLineRight" type="MeshInstance3D" parent="Rink" unique_id=200003]
+transform = Transform3D(14.398, 0, 0, 0, 0.001, 0, 0, 0, 0.2, 0, 0.005, 4)
+mesh = SubResource("BoxMesh_blue")
+
+[node name="GoalLineLeft" type="MeshInstance3D" parent="Rink" unique_id=200004]
+transform = Transform3D(12.92, 0, 0, 0, 0.001, 0, 0, 0, 0.1, 0, 0.005, -10.5)
+mesh = SubResource("BoxMesh_red")
+
+[node name="GoalLineRight" type="MeshInstance3D" parent="Rink" unique_id=200005]
+transform = Transform3D(12.92, 0, 0, 0, 0.001, 0, 0, 0, 0.1, 0, 0.005, 10.5)
+mesh = SubResource("BoxMesh_red")
+
+[node name="Boards" type="CSGCombiner3D" parent="Rink" unique_id=294829392]
+use_collision = true
+collision_layer = 3
+collision_mask = 3
+
+[node name="OuterZ" type="CSGBox3D" parent="Rink/Boards" unique_id=101001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(14.598, 1, 15.93026)
+material = SubResource("StandardMaterial3D_board")
+
+[node name="OuterX" type="CSGBox3D" parent="Rink/Boards" unique_id=101002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(4.91226, 1, 25.616)
+material = SubResource("StandardMaterial3D_board")
+
+[node name="OuterTL" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45613, 0.5, -7.96513)
+radius = 4.84287
+height = 1.0
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="OuterTR" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45613, 0.5, -7.96513)
+radius = 4.84287
+height = 1.0
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="OuterBL" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45613, 0.5, 7.96513)
+radius = 4.84287
+height = 1.0
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="OuterBR" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45613, 0.5, 7.96513)
+radius = 4.84287
+height = 1.0
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerZ" type="CSGBox3D" parent="Rink/Boards" unique_id=101007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+operation = 2
+size = Vector3(14.398, 2, 15.93026)
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerX" type="CSGBox3D" parent="Rink/Boards" unique_id=101008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+operation = 2
+size = Vector3(4.91226, 2, 25.416)
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerTL" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45613, 0.5, -7.96513)
+operation = 2
+radius = 4.74287
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerTR" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45613, 0.5, -7.96513)
+operation = 2
+radius = 4.74287
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerBL" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.45613, 0.5, 7.96513)
+operation = 2
+radius = 4.74287
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="InnerBR" type="CSGCylinder3D" parent="Rink/Boards" unique_id=101012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45613, 0.5, 7.96513)
+operation = 2
+radius = 4.74287
+sides = 64
+material = SubResource("StandardMaterial3D_board")
+
+[node name="CharacterBody3D" parent="." unique_id=239219953 instance=ExtResource("1_ldlyr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.50726855, 1.3499205, 1.2006558)
+
+[node name="RigidBody3D" parent="." unique_id=847892740 instance=ExtResource("2_d64o0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0971713, -3.5792818)

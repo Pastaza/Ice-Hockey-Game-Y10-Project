@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ai_player_scene_1"]
+
+[ext_resource type="Script" path="res://Scene/ai_player.gd" id="1_ai_gd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jersey"]
+albedo_color = Color(0.85, 0.15, 0.15, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ai"]
+material = SubResource("StandardMaterial3D_jersey")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shaft"]
+albedo_color = Color(0.701961, 0.54902, 0.384314, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shaft"]
+material = SubResource("StandardMaterial3D_shaft")
+size = Vector3(0.04, 1.6, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.14902, 0.14902, 0.14902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_blade"]
+material = SubResource("StandardMaterial3D_blade")
+size = Vector3(0.04, 0.12, 0.45)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ai"]
+
+[node name="AIPlayer" type="CharacterBody3D"]
+script = ExtResource("1_ai_gd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_ai")
+
+[node name="Stick" type="Node3D" parent="MeshInstance3D"]
+transform = Transform3D(0.9825475, 0.0993033, -0.1568285, -0.0594348, 0.9622502, 0.2655811, 0.1762886, -0.2520337, 0.9515286, 0.25, -0.9, -0.6)
+
+[node name="Shaft" type="MeshInstance3D" parent="MeshInstance3D/Stick"]
+transform = Transform3D(0.49302515, -0.3896783, -0.77786636, -0.033575073, 0.8848964, -0.46457636, 0.8693658, 0.25516456, 0.4231928, 0.42615446, 0.55251604, 0.36097887)
+mesh = SubResource("BoxMesh_shaft")
+
+[node name="Blade" type="MeshInstance3D" parent="MeshInstance3D/Stick"]
+transform = Transform3D(0.50530726, -0.16007742, -0.8479609, -0.05615686, 0.97446024, -0.21742201, 0.8611086, 0.15748344, 0.48341268, 0.8719069, -0.049961805, 0.0829103)
+mesh = SubResource("BoxMesh_blade")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ai")
